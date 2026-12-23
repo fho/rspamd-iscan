@@ -45,7 +45,9 @@ formatters:
   settings:
     gofumpt:
       module-path: github.com/fho/rspamd-iscan
-      extra-rules: true
+      extra:
+        clothe-returns: true
+        group-params: true
     goimports:
       local-prefixes:
         - github.com/fho/rspamd-iscan
