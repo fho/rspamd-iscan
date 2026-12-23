@@ -125,9 +125,7 @@ func (c *Client) dial(address string, allowInsecure bool, opts *imapclient.Optio
 }
 
 func isStartTLSNotSupportedErr(err error) bool {
-	var imapErr *imap.Error
-
-	if errors.As(err, &imapErr) {
+	if imapErr, ok := errors.AsType[*imap.Error](err); ok {
 		return imapErr.Text == "STARTTLS not supported"
 	}
 
