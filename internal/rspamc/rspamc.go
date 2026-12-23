@@ -11,20 +11,22 @@ import (
 )
 
 type Client struct {
-	checkURL string
-	hamURL   string
-	spamURL  string
-	logger   *slog.Logger
-	password string
+	checkURL  string
+	hamURL    string
+	spamURL   string
+	logger    *slog.Logger
+	password  string
+	deliverTo string
 }
 
-func New(logger *slog.Logger, url, password string) *Client {
+func New(logger *slog.Logger, url, password, imapUser string) *Client {
 	return &Client{
-		checkURL: url + "/checkv2",
-		hamURL:   url + "/learnham",
-		spamURL:  url + "/learnspam",
-		logger:   logger.WithGroup("rspamc").With("server", url),
-		password: password,
+		checkURL:  url + "/checkv2",
+		hamURL:    url + "/learnham",
+		spamURL:   url + "/learnspam",
+		logger:    logger.WithGroup("rspamc").With("server", url),
+		password:  password,
+		deliverTo: imapUser,
 	}
 }
 
@@ -68,6 +70,9 @@ func (c *Client) sendRequest(ctx context.Context, url string, msg io.Reader, res
 	c.logReq(ctx, req)
 
 	req.Header.Add("password", c.password)
+	if c.deliverTo != "" {
+		req.Header.Add("Deliver-To", c.deliverTo)
+	}
 
 	// TODO: use custom client with configured timeouts
 	resp, err := http.DefaultClient.Do(req)

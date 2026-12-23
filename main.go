@@ -244,7 +244,7 @@ func run() error {
 	fmt.Print(cfg.String())
 
 	// TODO: allow passing all attrs as single URL to rspamc http client
-	rspamc := rspamc.New(logger, cfg.RspamdURL, cfg.RspamdPassword)
+	rspamc := rspamc.New(logger, cfg.RspamdURL, cfg.RspamdPassword, cfg.ImapUser)
 
 	if flags.once {
 		logger.Info("running once and terminating (--once)")
